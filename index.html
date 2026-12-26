@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Bloxd.io World CodeをJavaScriptで学ぶ、日本語の実践型コーディング講座。">
+  <title>Bloxd Code Academy</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ホーム"><span class="brand-mark">B</span><span>Bloxd <b>Code Academy</b></span></a>
+    <nav><a href="#curriculum">講座一覧</a><a href="#playground">コード学習</a><a href="#about">この講座について</a></nav>
+    <button class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">☼</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> BLOXD.IO WORLD CODE COURSE</div>
+        <h1>アイデアを、<span class="gradient-text">ゲームにしよう。</span></h1>
+        <p>JavaScriptの基礎からBloxd.ioのWorld Codeまで。<br>読むだけじゃない、作りながら身につけるコーディング講座。</p>
+        <div class="hero-actions"><a class="primary-btn" href="#curriculum">学習を始める <span>→</span></a><a class="text-btn" href="#playground">コード例を見る</a></div>
+        <div class="hero-stats"><div><strong id="lessonCount">08</strong><span>LESSONS</span></div><div><strong>3</strong><span>LEVELS</span></div><div><strong>∞</strong><span>IDEAS</span></div></div>
+      </div>
+      <div class="hero-visual" aria-label="コードのイメージ">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="code-window"><div class="window-head"><div class="window-dots"><i></i><i></i><i></i></div><span>worldCode.js</span><span class="window-status">● READY</span></div>
+          <pre><code><span class="code-purple">onPlayerJoin</span> = (playerId) =&gt; {
+  <span class="code-blue">api</span>.sendMessage(
+    playerId,
+    <span class="code-green">"Welcome to my world!"</span>,
+    { color: <span class="code-green">"cyan"</span> }
+  );
+};
+
+<span class="code-comment">// Your world, your rules.</span></code></pre>
+          <div class="code-footer"><span>JAVASCRIPT</span><span>WORLD CODE</span></div>
+        </div>
+        <div class="floating-chip chip-top">⌘ Learn by building</div><div class="floating-chip chip-bottom">✦ Start creating</div>
+      </div>
+    </section>
+
+    <section class="progress-section">
+      <div><div class="section-kicker">YOUR JOURNEY</div><h2>学習の進み具合</h2><p>完了したレッスンはこのブラウザに保存されるよ。</p></div>
+      <div class="progress-card"><div class="progress-label"><span>COURSE PROGRESS</span><strong id="progressText">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><div class="progress-foot"><span id="progressCount">0 / 8 レッスン完了</span><span>KEEP GOING ✦</span></div></div>
+    </section>
+
+    <section class="curriculum section" id="curriculum">
+      <div class="section-heading"><div><div class="section-kicker">CURRICULUM</div><h2>講座一覧</h2><p>基礎から順番に進めるのがおすすめ。</p></div><div class="filter-group" id="filters"><button class="filter active" data-filter="all">すべて</button><button class="filter" data-filter="beginner">初級</button><button class="filter" data-filter="intermediate">中級</button><button class="filter" data-filter="advanced">上級</button></div></div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <section class="playground section" id="playground">
+      <div class="section-heading"><div><div class="section-kicker">CODE SNIPPET</div><h2>まずはコードを見てみよう</h2><p>プレイヤーが参加したときにメッセージを表示する例。</p></div></div>
+      <div class="snippet-layout">
+        <div class="snippet-info"><span class="tag">WORLD CODE / EVENT</span><h3>プレイヤー参加イベント</h3><p>イベント用の関数に処理を書くと、特定のタイミングでコードを実行できる。まずはコードの形に注目してみよう。</p><ul><li>イベント名と関数</li><li>引数 playerId</li><li>api.sendMessage() の呼び出し</li></ul><p class="note">※ API名・引数・対応状況は、使用中のBloxd APIバージョンの公式リファレンスでも確認してね。</p></div>
+        <div class="snippet-code"><div class="snippet-toolbar"><span><i></i> example.js</span><button id="copySnippet">コピー ↗</button></div><pre><code id="snippetCode">onPlayerJoin = (playerId) =&gt; {
+  api.sendMessage(
+    playerId,
+    "ようこそ！",
+    { color: "cyan" }
+  );
+};</code></pre><div class="snippet-bottom"><span>JavaScript</span><span>Example 01</span></div></div>
+      </div>
+    </section>
+
+    <section class="about section" id="about"><div class="about-icon">✦</div><div><div class="section-kicker">ABOUT THIS ACADEMY</div><h2>作りたいものが、最高の教材。</h2><p>この講座はBloxd.ioのWorld Codeを使ったゲーム制作を目標に、JavaScriptを段階的に学べるように構成しているよ。コードをコピーするだけでなく、「なぜ動くのか」を理解して、自分のアイデアを形にしよう。</p><a href="https://github.com/Bloxdy/code-api" target="_blank" rel="noopener noreferrer" class="docs-link">公式 Code API リファレンスを見る ↗</a></div></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">B</span><span>Bloxd <b>Code Academy</b></span></a><span>Learn JavaScript. Build your world. © 2026</span><a href="https://github.com/yourac67-sketch/bloxd" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
+
+  <dialog id="lessonDialog" class="lesson-dialog"><div class="dialog-head"><span id="dialogLevel" class="tag">BEGINNER</span><button id="closeDialog" class="close-btn" aria-label="閉じる">×</button></div><div id="dialogContent"></div><div class="dialog-actions"><button id="completeLesson" class="primary-btn">このレッスンを完了 ✓</button><button id="nextLesson" class="secondary-btn">次のレッスン →</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
